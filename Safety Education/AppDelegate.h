@@ -17,18 +17,19 @@
 @property (nonatomic, strong) NSWindow *window;
 @property (nonatomic, strong) NSTextField *welcomeField;
 @property (nonatomic, strong) NSTextField *welcomeLabel;
+
 @property (nonatomic, strong) NSTextField *nameLabel;
 @property (nonatomic, strong) NSTextField *nameField;
 @property (nonatomic, strong) NSTextField *addressField;
 @property (nonatomic, strong) NSTextField *addressLabel;
+
 @property (nonatomic, strong) NSTextField *initialBalanceField;
 @property (nonatomic, strong) NSTextField *balanceLabel;
 @property (nonatomic, strong) NSTextField *paymentAmountField;
 @property (nonatomic, strong) NSTextField *paymentsLabel;
 @property (nonatomic, strong) NSTextField *selectedPaymentsLabel;
-
-
 @property (nonatomic, strong) NSScrollView *paymentsScroll;
+
 @property (nonatomic, strong) NSTextField *attendanceDateField;
 @property (nonatomic, strong) NSTextField *attendanceNotesField;
 @property (nonatomic, strong) NSTextField *attDateLabel;
@@ -36,14 +37,18 @@
 @property (nonatomic, strong) NSButton *addAttButton;
 @property (nonatomic, strong) NSTextField *attLabel;
 @property (nonatomic, strong) NSScrollView *attScroll;
+
 @property (nonatomic, strong) NSTextField *programTypeLabel;
 @property (nonatomic, strong) NSPopUpButton *attendanceStatusSelector;
 @property (nonatomic, strong) NSPopUpButton *programTypeSelector;
 @property (nonatomic, strong) NSTextView *attendanceView;
+
 @property (nonatomic, strong) NSPopUpButton *clientSelector;
 @property (nonatomic, strong) NSTableView *tableView;
 @property (nonatomic, strong) NSScrollView *tableScroll;
 @property (nonatomic, strong) NSTextView *paymentsView;
+
+@property (nonatomic, strong) NSButton *viewClientDetailsButton;
 @property (nonatomic, strong) NSButton *addPaymentButton;
 @property (nonatomic, strong) NSButton *addClientButton;
 @property (nonatomic, strong) NSButton *welcomeButton;

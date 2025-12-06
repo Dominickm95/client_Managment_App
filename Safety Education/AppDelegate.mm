@@ -19,28 +19,36 @@
     ClientViewState viewState = getViewState();
     
     NSArray *welcomeElements = @[
-        self.welcomeField,
+        //self.welcomeField,
         self.welcomeLabel,
         self.welcomeButton
     ];
     
-    NSArray *clientInputElements = @[
+    NSArray *clientCreationElements = @[
         self.nameField,
         self.nameLabel,
         self.addressLabel,
         self.addressField,
-        self.paymentsLabel,
-        self.paymentAmountField,
         self.balanceLabel,
         self.initialBalanceField,
         self.programTypeLabel,
         self.programTypeSelector,
         self.selectedPaymentsLabel,
+        self.paymentsLabel,        // Payment Amt: label
+        self.paymentAmountField,   // Payment Amt: field
+        self.clientSelector,       // Client Selector (needed to switch context)
+        self.addPaymentButton,
+        self.clientSelector,
         self.addClientButton
     ];
     
+    NSArray *clientManageElements = @[
+        
+        self.viewClientDetailsButton
+    ];
+    
     NSArray *transactionElements = @[
-        self.clientSelector,
+    
         self.attendanceDateField,
         self.attendanceNotesField,
         self.attendanceStatusSelector,
@@ -67,7 +75,11 @@
                 [element setHidden:NO];
             }
             
-            for (NSView *element in clientInputElements) {
+            for (NSView *element in clientCreationElements) {
+                [element setHidden:YES];
+            }
+            
+            for (NSView *element in clientManageElements) {
                 [element setHidden:YES];
             }
             
@@ -87,16 +99,25 @@
                 [element setHidden:YES];
             }
             
-            for (NSView *element in clientInputElements) {
+            for (NSView *element in clientCreationElements) {
+                [element setHidden:NO];
+            }
+            
+            for (NSView *element in clientManageElements) {
                 [element setHidden:NO];
             }
             
             for (NSView *element in transactionElements) {
-                [element setHidden:NO];
+                [element setHidden:YES];
             }
 
             for (NSView *element in outputElements) {
-                [element setHidden:NO];
+                if (element == self.tableScroll || element == self.tableView){
+                    [element setHidden:NO];
+                } else {
+                    [element setHidden:YES];
+
+                }
             }
 
             break;
@@ -106,16 +127,28 @@
                 [element setHidden:YES];
             }
             
-            for (NSView *element in clientInputElements) {
+            for (NSView *element in clientCreationElements) {
+                [element setHidden:YES];
+            }
+            
+            [self.tableScroll setHidden:YES];
+            
+            for (NSView *element in clientManageElements) {
                 [element setHidden:NO];
             }
             
+            
             for (NSView *element in transactionElements) {
-                [element setHidden:NO];
+                [element setHidden:YES];
             }
 
             for (NSView *element in outputElements) {
-                [element setHidden:NO];
+                if (element == self.tableScroll){
+                    [element setHidden:YES];
+                } else {
+                    [element setHidden:NO];
+
+                }
             }
 
             break;
@@ -140,7 +173,8 @@
     [self.welcomeLabel setDrawsBackground:NO];
     [self.welcomeLabel setEditable:NO];
     [[self.window contentView] addSubview:self.welcomeLabel];
-    self.welcomeField = [[NSTextField alloc] initWithFrame:NSMakeRect(200, 230, 200, 24)];
+    //self.welcomeField = [[NSTextField alloc] initWithFrame:NSMakeRect(200, 230, 200, 24)];
+    
     [[self.window contentView] addSubview:self.welcomeField];
     // Welcome button
     self.welcomeButton = [[NSButton alloc] initWithFrame:NSMakeRect(250, 200, 100, 24)];
@@ -219,11 +253,17 @@
     [[self.window contentView] addSubview:self.clientSelector];
 
     // Add Payment button
-    self.addPaymentButton = [[NSButton alloc] initWithFrame:NSMakeRect(340, 300, 100, 24)];
+    self.addPaymentButton = [[NSButton alloc] initWithFrame:NSMakeRect(335, 300, 130, 24)];
     [self.addPaymentButton setTitle:@"Add Payment"];
     [self.addPaymentButton setTarget:self];
     [self.addPaymentButton setAction:@selector(addPayment:)];
     [[self.window contentView] addSubview:self.addPaymentButton];
+    
+    self.viewClientDetailsButton = [[NSButton alloc] initWithFrame:NSMakeRect(470, 300, 130, 24)];
+    [self.viewClientDetailsButton setTitle:@"Manage Client"];
+    [self.viewClientDetailsButton setTarget:self];
+    [self.viewClientDetailsButton setAction:@selector(ViewClientDetails:)];
+    [[self.window contentView] addSubview:self.viewClientDetailsButton];
 
     // Payments display label
     self.selectedPaymentsLabel = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 300, 200, 24)];
@@ -437,6 +477,19 @@
         [self.clientSelector addItemWithTitle:[NSString stringWithUTF8String:clts[i].name.c_str()]];
         [[self.clientSelector lastItem] setTag:static_cast<NSInteger>(i)];
     }
+}
+
+- (void)ViewClientDetails:(id)sender {
+    NSInteger selectedIndex = [self.clientSelector selectedTag];
+    
+    if (selectedIndex < 0) {
+        NSLog(@"Error This Client Was Not Found");
+        return;
+    }
+    setViewState(ClientViewState::ClientDetails);
+    
+    [self updateViewLayout];
+    [self updateClientDetailViewsForId:(int)selectedIndex];
 }
 
 - (void)updatePaymentsViewForRow:(NSInteger)row {
